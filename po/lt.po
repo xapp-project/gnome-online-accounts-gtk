@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2026-09-22 10:15+0100\n"
-"PO-Revision-Date: 2024-12-02 23:27+0000\n"
+"PO-Revision-Date: 2026-12-11 21:12+0000\n"
 "Last-Translator: Moo <hazap@hotmail.com>\n"
 "Language-Team: Lithuanian <lt@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:01+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:49+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: po/msgids:4
 #, c-format
@@ -37,7 +37,7 @@ msgstr "Paskyros"
 
 #: po/msgids:8 data/gnome-online-accounts-gtk.desktop.in.in:3
 msgid "Connect to your data in the cloud"
-msgstr ""
+msgstr "Prisijungti prie duomenų debesijoje"
 
 #: po/msgids:9
 msgid "Error removing account"
@@ -48,10 +48,16 @@ msgid ""
 "google;facebook;twitter;yahoo;web;online;chat;calendar;mail;contact;owncloud;"
 "kerberos;imap;smtp;pocket;readitlater;account;"
 msgstr ""
+"google;facebook;twitter;yahoo;web;online;chat;calendar;mail;contact;owncloud;"
+"kerberos;imap;smtp;pocket;readitlater;account;saitynas;žiniatinklis;ziniatink"
+"lis;internetas;pokalbis;pokalbiai;kalendorius;paštas;pastas;adresatai;adresat"
+"as;paskyra;skaityti vėliau;skaityti veliau;"
 
 #: po/msgids:11 src/online-accounts.ui:121
 msgid "No internet connection - connect to set up new online accounts"
 msgstr ""
+"Nėra interneto ryšio – prisijunkite norėdami nusistatyti naujas internetines "
+"paskyras"
 
 #: po/msgids:12
 msgid "Online Account"
@@ -64,7 +70,7 @@ msgstr "Internetinės paskyros"
 
 #: po/msgids:14 src/online-accounts.ui:70
 msgid "Providers"
-msgstr ""
+msgstr "Teikėjai"
 
 #: po/msgids:15
 msgid "Quit"
@@ -81,3 +87,5 @@ msgstr "Atšaukti"
 #: src/online-accounts.ui:38
 msgid "No internet connection — connect to set up new online accounts"
 msgstr ""
+"Nėra interneto ryšio – prisijunkite norėdami nusistatyti naujas internetines "
+"paskyras"
