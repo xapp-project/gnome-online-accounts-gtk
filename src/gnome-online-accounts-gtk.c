@@ -162,11 +162,22 @@ on_provider_row_activated (GtkListBox    *box,
   g_object_unref (provider);
 }
 
+/* A row takes no name from its contents, so a screen reader would say only "list item". */
+static GtkWidget *
+create_named_row (GtkWidget *child, const gchar *name)
+{
+    GtkWidget *row = gtk_list_box_row_new ();
+
+    gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), child);
+    gtk_accessible_update_property (GTK_ACCESSIBLE (row), GTK_ACCESSIBLE_PROPERTY_LABEL, name, -1);
+    return row;
+}
+
 static GtkWidget *
 create_provider_widget (GObject *item, gpointer user_data)
 {
     GoaProvider *provider = GOA_PROVIDER (item);
-    GtkWidget *icon, *label, *box;
+    GtkWidget *icon, *label, *box, *row;
     GError *error;
     GIcon *gicon;
     gchar *title = NULL;
@@ -207,7 +218,6 @@ create_provider_widget (GObject *item, gpointer user_data)
     provider_name = goa_provider_get_provider_name (provider, NULL);
 
     title = g_strdup_printf ("<b>%s</b>", provider_name);
-    g_free (provider_name);
   
     label = g_object_new (GTK_TYPE_LABEL,
                           "ellipsize", PANGO_ELLIPSIZE_END,
@@ -218,10 +228,12 @@ create_provider_widget (GObject *item, gpointer user_data)
                           NULL);
     gtk_box_append (GTK_BOX (box), label);
   
+    row = create_named_row (box, provider_name);
+    g_free (provider_name);
     g_clear_pointer (&title, g_free);
     g_clear_object (&gicon);
 
-    return box;
+    return row;
 }
 
 static void
@@ -295,7 +307,7 @@ static GtkWidget *
 create_account_widget (GObject *item, gpointer user_data)
 {
     GoaAccount *account;
-    GtkWidget *icon, *label, *box;
+    GtkWidget *icon, *label, *box, *row;
     GError *error;
     GIcon *gicon;
     gchar* title = NULL;
@@ -361,10 +373,15 @@ create_account_widget (GObject *item, gpointer user_data)
     gtk_box_append (GTK_BOX (box), icon);
 
     g_clear_pointer (&title, g_free);
+    title = g_strdup_printf ("%s, %s%s", goa_account_get_provider_name (account),
+                             goa_account_get_presentation_identity (account),
+                             goa_account_get_attention_needed (account) ? _(", sign in again") : "");
+    row = create_named_row (box, title);
+    g_clear_pointer (&title, g_free);
     g_clear_object (&gicon);
     g_object_unref (account);
 
-    return box;
+    return row;
 }
 
 static void

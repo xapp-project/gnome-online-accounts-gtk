@@ -2,7 +2,6 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="OaWindow" parent="GtkApplicationWindow">
-    <property name="can_focus">False</property>
     <property name="default-width">600</property>
     <property name="default-height">600</property>
     <property name="title" translatable="yes">Online Accounts</property>
@@ -11,7 +10,7 @@
       <object class="GtkOverlay">
         <property name="child">
           <object class="GtkScrolledWindow">
-            <property name="focusable">1</property>
+            <property name="focusable">0</property>
             <property name="hscrollbar_policy">never</property>
             <property name="vscrollbar_policy">automatic</property>
             <property name="hexpand">1</property>
@@ -56,7 +55,10 @@
                         <property name="margin-bottom">16</property>
                         <property name="child">
                           <object class="GtkListBox" id="accounts_listbox">
-                            <property name="focusable">1</property>
+                            <accessibility>
+                              <property name="label" translatable="yes">Accounts</property>
+                            </accessibility>
+                            <property name="focusable">0</property>
                             <property name="selection_mode">none</property>
                             <property name="show-separators">1</property>
                             <signal name="row-activated" handler="on_account_row_activated" object="OaWindow" swapped="no"/>
@@ -77,7 +79,10 @@
                       <object class="GtkFrame">
                         <property name="child">
                           <object class="GtkListBox" id="providers_listbox">
-                            <property name="focusable">1</property>
+                            <accessibility>
+                              <property name="label" translatable="yes">Providers</property>
+                            </accessibility>
+                            <property name="focusable">0</property>
                             <property name="selection_mode">none</property>
                             <property name="show-separators">1</property>
                             <signal name="row-activated" handler="on_provider_row_activated" object="OaWindow" swapped="no"/>
